@@ -1,0 +1,282 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Leseon1
+{
+    enum E_playertype           //枚举声明
+    {
+        main,
+        other,
+
+    }
+    enum E_Monstertype
+    {
+        normal,
+        Boss,
+    }
+
+
+    
+     //结构体
+     struct Student
+    {
+        //public int Id;
+        //public bool sex;
+        public int age;
+        public int number;
+       
+        void speak()
+        { Console.WriteLine("你好"); }
+        //构造函数：无返回值，函数名与结构体名相同，有参数，申明构造函数必须对变量初始化
+        //public Student(int age,int number)
+        //{//this代表自己
+        //    //this.Id = id;
+        //    //this.sex = sex;
+        //    this.age = age;
+        //    this.number = number;
+        //}
+        //使用方法在main中Student s2=new Student(参数)
+         //构造函数特殊写法:直接调用构造函数然后在打印，相当于把构造函数值拿到有参数的函数里用
+        // public Student()
+        //{
+        //    age = 17;
+        //    number = 18;
+        //}
+        public Student(int age, int number)//括号中有构造函数名时优先调用括号内的函数
+        {
+            this.number = number;
+            this.age = age;
+            Console.WriteLine("调用两个函数");
+        }
+
+    }
+
+    //加载条时进行垃圾回收（GC）
+    //手动触发：GC.Collect()
+
+
+    //成员属性
+    //保护成员变量  为成员属性的获取和赋值添加逻辑处理
+    //声明属性
+    class Police
+    {
+        private string name;
+        private int age;
+        private int money;
+
+        //属性命名用大写
+        public string Name
+        {
+            get { return name; }//get set 前可加访问修饰符,内部权限不能高于外部的
+            private set { name = value; }//用外部传入值修改内部值
+        }
+    }
+
+
+    class Sort
+    {
+        public int[] arr=new int[] { 8, 7, 9, 5, 4, 6, 2, 4, 1, 3, };
+     
+    }
+
+    enum E_sexType
+    {
+        Man,
+        Woman,
+    }
+    struct Position
+    {
+
+    }
+    class Pet
+    {
+
+    }
+    //类：成员（变量，方法，属性），索引器，运算符重载，静态成员
+    //类声明声明对象模板，形容人的模板，该是什么样
+    //类对象声明每个不同的人
+    //类是一个自定义的类型变量
+    class Person //同一语句块中类不能重名
+    {
+        //类名 变量名 = NULL表空/=new 类名（）
+        public string name = "张三";//成员变量可初始化
+        public int age;
+        E_sexType sex;
+        Person gridFriend;//在类中声明一个和类类型相同的成员变量时不能实例化
+        public Person[] Friend;//访问修饰符：public private protected
+        Position Pos;
+        Pet pet;
+
+
+        public bool IsAdult {  get; set; }
+
+    }
+
+    //成员方法（函数）用来表示对象行为（class内部的函数）
+    //申明在类语句块中
+    //描述对象行为
+    //规则和函数申明规则相同
+    //受到访问修饰符影响
+    //返回值参数不做限制
+    //方法数量不做限制
+    //不可加static关键字，必须实例化出对象再使用
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //成员属性的使用：
+            Police police = new Police();
+            police.Name = "nb";
+
+            Console.WriteLine("枚举");
+            E_playertype Playertype = E_playertype.main;
+            if(Playertype==E_playertype.main)
+            {
+                Console.WriteLine("主玩家");
+            }
+            if (Playertype == E_playertype.other) { Console.WriteLine("其他玩家"); }
+
+            E_Monstertype monstertype = E_Monstertype.Boss;
+            switch (monstertype)                        //枚举使用
+            {   
+                case E_Monstertype.normal:
+                    Console.WriteLine("普通怪物");
+                    break;
+
+            }
+            int i = (int)Playertype;   //枚举类型转换
+            Console.WriteLine(i);
+            string str = Playertype.ToString();
+            Console.WriteLine(str);
+            /////////////////////////////
+            Playertype=(E_playertype)Enum.Parse(typeof(E_playertype), "other");     //string类型转成枚举
+            Console.WriteLine(Playertype);
+            //枚举用途：变量表示Actor状态eg 1行走 2跑步 3战斗，枚举可分清状态含义
+
+            //数组
+            int[] arr = new int[] { 1,2,3,4,5};//声明和内容
+            Console.WriteLine(arr.Length);
+            Console.WriteLine(arr.GetLength(0));//获取长度
+            Console.WriteLine(arr[0]);
+            //遍历用for循环
+            //交错数组：可存储同一类型m行不确定列的数据
+            int[][] arr2 = new int [][] { new int[] { 1, 2, 3 },
+                                          new int[] {1,2 },
+                                          new int[] {2 } };
+
+            //值和引用
+            //引用类型：string 数组 Class
+            //值类型：其他 结构体
+            //区别：
+
+
+            //Student s1;
+            //s1.Id = 1;
+            //s1.number = 1;
+
+            //冒泡排序
+            bool isSort=false;
+            for (int n=0; n<arr.Length; n++)
+            {
+                isSort = false;
+                for (int m = 0; m < arr.Length-1-n; m++)
+                { 
+                    if(arr[n] > arr[n+1])
+                        {   
+                            isSort = true;
+                            int temp = arr[n];
+                            arr[n] = arr[n + 1];
+                            arr[n + 1] = temp;
+                         }
+                }
+                if (!isSort)
+                    break;
+            }
+            //选择排序
+            int[] Arr = new int[] { 1, 8, 9, 10, 11, 12, 45, 46, 8, 19 };
+            for(int m=0; m<Arr.Length; m++)//比较m轮
+            {
+
+            
+            int index=0;
+            for(i=1; i<Arr.Length-m; i++) //依次比较
+            {
+                if (Arr[i] > Arr[index])//找极值
+                {
+                    index = i;
+                }
+            }
+            if (index != Arr.Length - 1-m) //放入目标位置，如果当前极值所在位置为目标位置，不必交换 
+            {
+                int temp=Arr[index];
+                Arr[index]=Arr[index-1-m];
+                Arr[index-1-m]=temp;
+            }
+
+
+            }
+
+            Person p = new Person();
+            Person p1 = null;//空，分配地址不分配空间
+            Person p2 = new Person();//有地址且分配空间
+            //成员变量的使用
+            Person person = new Person();
+            //default(变量类型)可查看变量默认值
+            Console.WriteLine(default(Person));
+            p.age = 1;
+            Student student = new Student();
+            student.number = 1;
+
+        }
+
+
+    }
+
+    
+    class Program_1
+    {//ref out 在函数中修改值并反馈给外界
+        //ref传入的变量必须初始化，out不用
+        //out 传入的变量必须在内部赋值，ref不用    ref买票上车，out上车买票
+        static void Event(int a, int b)//函数声明
+        {
+            Console.ReadLine();
+                Console.Write(a + ", " + b);
+
+        
+}        
+
+        static int Sum(params int[] arr)// 变长参数，函数参数中只可出现一组变长参数
+            {
+            int sum=0;
+            for (int i = 0;i<arr.Length;i++)
+                sum += arr[i];
+            
+            return sum; }
+     }
+
+    //函数重载:函数参数数量，类型，返回值，顺序不同，但函数名相同，可加ref out
+    class Lesson2
+    {
+        static int Cloud(int a, int b)
+        { return a + b; }
+        static int Cloud(int a, int b, int c)
+        { return a + b + c; }
+     //递归函数,函数内部自调用
+     //注：必有结束递归的条件，用于条件判断的条件必须改变以至于达到停止的目的
+        
+
+       
+   
+
+    }
+
+  
+
+
+
+}
